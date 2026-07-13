@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Weather App</h1>
+        <h3>Search any city and get live weather updates!</h3>
+
+        <form id="weather-app">
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter required city name">
+
+            <button type="submit">Search</button>
+        </form>
+        <p id="status">Enter a city and press search</p>
+        
+        <button type="button" id="unit-toggle">Switch to Fahrenheit</button>
+
+        <div id="weather-result">
+
+            <h2 id="city-name">City Name</h2>
+
+            <p id="temperature">
+                Temperature:
+            </p>
+
+            <p id="description">
+                Weather Description:
+            </p>
+
+            <p id="humidity">
+                Humidity:
+            </p>
+
+            <p id="wind-speed">
+                Wind Speed:
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
