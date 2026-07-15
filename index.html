@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="container">
@@ -15,16 +17,17 @@
         <h3>Search any city and get live weather updates!</h3>
 
         <form id="weather-app">
-            <input
-                type="text"
-                id="city"
-                placeholder="Enter required city name">
+            <input type="text" id="city" placeholder="Enter required city name">
 
             <button type="submit">Search</button>
         </form>
         <p id="status">Enter a city and press search</p>
-        
+
         <button type="button" id="unit-toggle">Switch to Fahrenheit</button>
+        <div id="history-container">
+            <h3>Recent searches</h3>
+            <ul id="search-history"></ul>
+        </div>
 
         <div id="weather-result">
 
@@ -53,4 +56,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>

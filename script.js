@@ -7,7 +7,9 @@ const description = document.getElementById("description");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
 const status = document.getElementById("status");
+const historyList=document.getElementById("search-history");
 let currentTemp = null;
+const savedcitykey="lastCity";
 // creates a variable to remember the current temperature
 //function to show the given temperature and this code runs when ever the button is clicked
 function updateTemperatureDisplay() {
@@ -27,14 +29,54 @@ unitToggle.addEventListener("click", function () {
     }
     updateTemperatureDisplay();
 });
+const savedCity = localStorage.getItem(savedcitykey); //get item is for reading
+if(savedCity){
+    cityInput.value=savedCity;
+    cityName.textContent= savedCity;
+}
+let searchHistory= JSON.parse(localStorage.getItem("searchHistory")) || [];
+function renderHistory(){
+    historyList.innerHTML="";
+    searchHistory.forEach(function(item){
+        const li=document.createElement("li");
+        li.textContent=item;
+        li.className="history-item";
+        li.addEventListener("click",function(){
+            cityInput.value=item;
+            form.dispatchEvent(new Event("submit"));
+        });
+        historyList.appendChild(li);
+    });
+}
+function saveHistory(city){
+    city=city.trim();
+    if(!city) return;
+    searchHistory=searchHistory.filter(function(item){
+        return item.toLowerCase() !==city.toLowerCase();
+    });
+    searchHistory.unshift(city);
+    if(searchHistory.length > 5){
+        searchHistory.pop();
+    }
+    localStorage.setItem("searchHistory",JSON.stringify(searchHistory));
+    renderHistory();
+}
+if(searchHistory.length > 0){
+    renderHistory();
+}
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const city = cityInput.value;
+    const city=cityInput.value;
+    localStorage.setItem(savedcitykey,city);   //set item is for saving
+    saveHistory(city);
     cityName.textContent = city;
     console.log(city);
     status.textContent = "Loading...";
     fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=f54662d5f33015b8ef8e5e2cbc15c1b2`)
         .then(function (response) {
+            if(!response.ok){
+                throw new Error("City not Found");
+            }
             return response.json();
         })
         .then(function (data) {
